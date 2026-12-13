@@ -2,28 +2,38 @@
 
 **Spatial Audio Reasoning When the Source, the Listener, or Both Move**
 
+Zhengding Luo, Haowen Li, Haozhe Ma, Yanghao Zhou, Boxiang Wang, Yang Xiao, Wenwu Wang, and Woon-Seng Gan.
+
+<p align="center">
+  <img src="assets/links/arxiv.png" alt="arXiv (link forthcoming)" width="187" height="42">
+  &nbsp;
+  <a href="https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench"><img src="assets/links/dataset.png" alt="Dataset on Hugging Face" width="123" height="42"></a>
+</p>
+
 Turn your head to the right and a stationary sound directly ahead shifts toward your left. Can an audio-language model hear that change, predict what the turn should sound like, and tell whether the source also had to move?
 
 MovingListenerBench tests these abilities with **2,150 English questions across six task families and 22 subtypes**. Each scene has direct-path and reverberant recordings in both first-order Ambisonics (FOA) and binaural stereo. Pairing every question with all four recordings gives **8,600 question–audio pairs** with the same reference answer across conditions.
 
 ![Source and listener motion, four renderings of one scene, and three listener motion patterns](assets/figures/benchmark-highlights.png)
 
-**Paper** · Zhengding Luo, Haowen Li, Haozhe Ma, Yanghao Zhou, Boxiang Wang, Yang Xiao, Wenwu Wang, and Woon-Seng Gan. *arXiv link forthcoming.*
+## Comparison with other spatial audio benchmarks
 
-**Dataset** · [MovingListenerBench on Hugging Face](https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench)
+Table 1 compares MovingListenerBench with eight spatial audio benchmarks. The last two columns cover questions about whether listener motion alone explains a recording and which other movements could produce the same directional change. *Paired* means that the same question and scene are evaluated with and without room reflections.
+
+[![Paper Table 1. Comparison of nine spatial audio benchmarks across audio formats, paired acoustic conditions, source and listener motion tasks, and motion reasoning. A dash denotes an unreported feature.](assets/figures/table-1-benchmark-comparison.png)](assets/figures/table-1-benchmark-comparison.png?raw=1)
 
 ## Example questions and answers
 
-These six examples come from the released test split. The wording below is shortened for display. Each ID identifies the full prompt, options, reference answer, and four recordings in `qa/test.jsonl`.
+Listen with stereo headphones. Each row links to the original **direct-path** and **reverberant** binaural WAVs for the same question. The wording is shortened here. Use the question ID in `qa/test.jsonl` for the full prompt, options, reference answer, and corresponding FOA recordings.
 
-| Task | Question | Reference answer |
-| --- | --- | --- |
-| Static perception | **Is the stationary source on your left or your right?** <br>`q_e7332478dc522c18429edf4f` | **B. Left.** |
-| Source motion | **Your position and facing direction stay fixed. How does the source direction change over the eight-second recording?** <br>`q_06a0d8d4798f0b6f2e141355` | **A. From left to right.** |
-| Head rotation | **You turned your head 90° to the right without changing position. Can that turn alone explain the sound directions before and after it?** <br>`q_cec1f9302330506cfb30f165` | **Yes.** |
-| Listener translation | **The source stayed fixed. You moved straight ahead, back, left, or right without turning. Which way did you move between the recordings?** <br>`q_b8ac909fa37e156d7662c5b6` | **C. Straight to your left.** |
-| Multistage motion | **A fixed source starts directly ahead. You make two head turns. How does the sound direction change in each stage?** <br>`q_2ed7e5685f2ad016e69b46bd` | **0–3 s:** from directly ahead toward your right. **3–10 s:** back leftward toward directly ahead. |
-| Joint motion | **The source starts directly ahead at a fixed distance. Which movements could produce the recorded direction change? Select all that apply.** <br>`q_b772edf60b35f6d65a1e4e98` | **A and D.** The source circles right while you stay still, or you turn your head left while the source stays fixed. |
+| Task | Question | Reference answer | Listen (binaural) |
+| --- | --- | --- | --- |
+| Static perception | **Is the stationary source on your left or your right?** <br>`q_e7332478dc522c18429edf4f` | **B. Left.** | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/static-perception-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/static-perception-reverberant.wav)<br>4 s each |
+| Source motion | **Your position and facing direction stay fixed. How does the source direction change over the eight-second recording?** <br>`q_06a0d8d4798f0b6f2e141355` | **A. From left to right.** | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/source-motion-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/source-motion-reverberant.wav)<br>8 s each |
+| Head rotation | **You turned your head 90° to the right without changing position. Can that turn alone explain the sound directions before and after it?** <br>`q_cec1f9302330506cfb30f165` | **Yes.** | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/head-rotation-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/head-rotation-reverberant.wav)<br>8 s each |
+| Listener translation | **The source stayed fixed. You moved straight ahead, back, left, or right without turning. Which way did you move between the recordings?** <br>`q_b8ac909fa37e156d7662c5b6` | **C. Straight to your left.** | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/listener-translation-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/listener-translation-reverberant.wav)<br>8 s each |
+| Multistage motion | **A fixed source starts directly ahead. You make two head turns. How does the sound direction change in each stage?** <br>`q_2ed7e5685f2ad016e69b46bd` | **0–3 s:** from directly ahead toward your right. **3–10 s:** back leftward toward directly ahead. | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/multistage-motion-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/multistage-motion-reverberant.wav)<br>10 s each |
+| Joint motion | **The source starts directly ahead at a fixed distance. Which movements could produce the recorded direction change? Select all that apply.** <br>`q_b772edf60b35f6d65a1e4e98` | **A and D.** The source circles right while you stay still, or you turn your head left while the source stays fixed. | [▶ Direct](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/joint-motion-direct.wav) · [▶ Reverb](https://cdn.jsdelivr.net/gh/Luo-Zhengding/MovingListenerBench@0ed7d24e431b14c9d02192f230abb5e39144335f/assets/audio/joint-motion-reverberant.wav)<br>6 s each |
 
 <details>
 <summary>See the six task families illustrated (paper Figure 2)</summary>
@@ -113,3 +123,16 @@ For five spatial models the paper also compares the **same checkpoint** on monau
 ![Monaural versus spatial accuracy for five checkpoints and the paired gain with 95% confidence intervals](assets/figures/spatial-input-gains.png)
 
 *Paper Figure 8. The intervals are paired bootstrap intervals that keep both acoustic versions of each question together.*
+
+## Citation
+
+```bibtex
+@misc{luo2026movinglistenerbench,
+  title  = {{MovingListenerBench}: Spatial Audio Reasoning When the Source, the Listener, or Both Move},
+  author = {Luo, Zhengding and Li, Haowen and Ma, Haozhe and Zhou, Yanghao and
+            Wang, Boxiang and Xiao, Yang and Wang, Wenwu and Gan, Woon-Seng},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/Luo-Zhengding/MovingListenerBench}
+}
+```
