@@ -81,39 +81,9 @@ The paper evaluates **19 models in 21 configurations**. The tables below report 
 
 ### Closed-set accuracy
 
-Overall exact-match accuracy (%) across the six task families, from paper Table 2. Each column covers the same 2,000 questions. Uniform random selection averages **41.04%** across their answer formats. A dash marks a format outside that model’s reported evaluation.
+Table 2 reports exact-match accuracy (%) for all six task families and overall. Each audio condition contains 2,000 closed-set questions. The overall random-selection baseline is **41.04%**, rounded to 41.0% in the table. D and R denote direct-path and reverberant audio.
 
-| Model / configuration | FOA direct | FOA reverb. | Binaural direct | Binaural reverb. |
-| --- | ---: | ---: | ---: | ---: |
-| Qwen3.8-Omni-Flash (reasoning off) | 55.6 | 56.1 | 49.9 | 50.4 |
-| Qwen3.8-Omni-Flash (low) | 79.5 | 71.6 | 59.6 | 57.9 |
-| Qwen3.8-Omni-Flash (medium) | 80.7 | 73.1 | 61.3 | 61.5 |
-| Gemini 3.8 Flash | 47.2 | 47.4 | 47.9 | 49.2 |
-| GPT-audio-1.5 | 28.4 | 28.5 | 29.1 | 29.4 |
-| Spatial-Omni SO-7B-MIX | 47.2 | 46.5 | — | — |
-| Spatial-Omni SO-30B | 46.1 | 45.7 | — | — |
-| AURA | — | — | 42.5 | 41.4 |
-| MiDashengLM-Spatial | — | — | 41.5 | 42.3 |
-
-<details>
-<summary>Show the remaining 12 model configurations from Table 2</summary>
-
-| Model / configuration | FOA direct | FOA reverb. | Binaural direct | Binaural reverb. |
-| --- | ---: | ---: | ---: | ---: |
-| Spatial-Omni SO-7B | 45.1 | 45.5 | — | — |
-| Spatial-Omni SO-AF3 | 42.7 | 44.4 | — | — |
-| Spatial-Omni SO-4B | 41.9 | 41.0 | — | — |
-| JAEGER (audio-only, Neural IV) | 40.0 | 39.6 | — | — |
-| ST-AudioLM | 35.4 | 31.1 | — | — |
-| BAT | — | — | 20.9 | 20.1 |
-| OWL | — | — | 3.8 | 3.7 |
-| Qwen2.5-Omni-7B | 41.7 | 42.1 | 41.8 | 41.9 |
-| Audio Flamingo 3 | 40.4 | 41.2 | 41.4 | 40.9 |
-| Phi-4-multimodal-instruct | 41.1 | 41.4 | 42.0 | 41.6 |
-| MiDashengLM-7B-1021-BF16 | 41.0 | 41.9 | 41.1 | 41.1 |
-| Qwen3-Omni-30B-A3B-Instruct | 40.1 | 40.7 | 42.2 | 41.8 |
-
-</details>
+[![Paper Table 2. Closed-set accuracy for every evaluated model configuration, grouped by FOA and binaural input, with six task columns, overall accuracy, and the random-selection baseline.](assets/figures/table-2-closed-set-accuracy.png)](assets/figures/table-2-closed-set-accuracy.png?raw=1)
 
 On direct-path FOA, Qwen3.8-Omni-Flash with reasoning off scored **96.0%** on static perception and **50.2%** on head rotation. Its medium-reasoning run scored **82.7%** on head rotation. The figure shows how the six tasks differ even when the overall model scores are close.
 
@@ -123,22 +93,9 @@ On direct-path FOA, Qwen3.8-Omni-Flash with reasoning off scored **96.0%** on st
 
 ### Open-ended explanations
 
-Selected results from paper Table 3, expressed as **effective rubric credit (%)**. Each cell gives **direct-path / reverberant** scores. Each task contributes 50 responses and 400 possible points per condition.
+Table 3 reports **effective rubric credit (%)** for head-turn explanations, translation explanations, and multistage descriptions. Each task has 50 responses and 400 possible points per audio condition. D and R denote direct-path and reverberant audio.
 
-| Model / configuration | Input | Head-turn explanation | Translation explanation | Multistage description |
-| --- | --- | ---: | ---: | ---: |
-| Qwen3.8-Omni-Flash (off) | FOA | 80.25 / 68.25 | 49.25 / 47.50 | 63.00 / 58.25 |
-| Qwen3.8-Omni-Flash (low) | FOA | 76.75 / 49.75 | 61.50 / 73.25 | 43.00 / 46.00 |
-| Qwen3.8-Omni-Flash (medium) | FOA | 70.50 / 56.50 | 60.25 / 75.25 | 42.25 / 43.00 |
-| Gemini 3.8 Flash | FOA | 24.25 / 31.75 | 17.75 / 20.25 | 37.50 / 41.00 |
-| GPT-audio-1.5 | FOA | 15.25 / 10.50 | 0.25 / 1.50 | 19.50 / 18.75 |
-| Spatial-Omni SO-30B | FOA | 29.00 / 21.75 | 24.75 / 10.88 | 0.00 / 0.00 |
-| Qwen3.8-Omni-Flash (off) | Binaural | 40.25 / 36.25 | 48.50 / 51.50 | 50.00 / 43.50 |
-| Qwen3.8-Omni-Flash (low) | Binaural | 58.50 / 48.75 | 66.75 / 74.75 | 39.50 / 31.75 |
-| Qwen3.8-Omni-Flash (medium) | Binaural | 65.25 / 62.25 | 65.00 / 71.50 | 34.00 / 33.25 |
-| Gemini 3.8 Flash | Binaural | 23.25 / 31.75 | 19.25 / 15.50 | 39.00 / 48.00 |
-| GPT-audio-1.5 | Binaural | 9.00 / 10.25 | 1.50 / 1.25 | 16.50 / 19.75 |
-| MiDashengLM-Spatial | Binaural | 7.25 / 12.25 | 12.00 / 14.63 | 10.50 / 15.75 |
+[![Paper Table 3. Effective explanation scores for every evaluated model configuration, grouped by FOA and binaural input, with separate direct-path and reverberant scores for each of the three tasks.](assets/figures/table-3-open-ended-explanations.png)](assets/figures/table-3-open-ended-explanations.png?raw=1)
 
 On direct-path FOA, the Qwen medium-reasoning run earned more translation credit than the reasoning-off run (**60.25% vs. 49.25%**) but less multistage credit (**42.25% vs. 63.00%**). The two runs used identical translation prompts. The medium run revised 40 of the 50 multistage prompts, so both the prompt and the reasoning setting matter when interpreting that comparison.
 
