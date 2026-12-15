@@ -5,7 +5,7 @@
 Zhengding Luo, Haowen Li, Haozhe Ma, Yanghao Zhou, Boxiang Wang, Yang Xiao, Wenwu Wang, and Woon-Seng Gan.
 
 <p align="center">
-  <img src="assets/links/arxiv.png" alt="arXiv (link forthcoming)" width="187" height="42">
+  <a href="https://arxiv.org/abs/2612.19604"><img src="assets/links/arxiv.png" alt="arXiv:2612.19604" width="123" height="42"></a>
   &nbsp;
   <a href="https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench"><img src="assets/links/dataset.png" alt="Dataset on Hugging Face" width="123" height="42"></a>
 </p>
@@ -132,7 +132,9 @@ For five spatial models the paper also compares the **same checkpoint** on monau
   author = {Luo, Zhengding and Li, Haowen and Ma, Haozhe and Zhou, Yanghao and
             Wang, Boxiang and Xiao, Yang and Wang, Wenwu and Gan, Woon-Seng},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/Luo-Zhengding/MovingListenerBench}
+  eprint = {2612.19604},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SD},
+  url    = {https://arxiv.org/abs/2612.19604}
 }
 ```
