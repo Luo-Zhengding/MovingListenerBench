@@ -7,7 +7,7 @@ Zhengding Luo, Haowen Li, Haozhe Ma, Yanghao Zhou, Boxiang Wang, Yang Xiao, Wenw
 <p align="center">
   <a href="https://arxiv.org/abs/2612.19604"><img src="assets/links/arxiv.png" alt="arXiv:2612.19604" width="123" height="42"></a>
   &nbsp;
-  <a href="https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench"><img src="assets/links/dataset.png" alt="Dataset on Hugging Face" width="123" height="42"></a>
+  <a href="https://huggingface.co/datasets/Luo-Zhengding/MovingListenerBench"><img src="assets/links/dataset.png" alt="Dataset on Hugging Face" width="123" height="42"></a>
 </p>
 
 Turn your head to the right and a stationary sound directly ahead shifts toward your left. Can an audio-language model hear that change, predict what the turn should sound like, and tell whether the source also had to move?
@@ -44,11 +44,11 @@ Listen with stereo headphones. Each row links to the original **direct-path** an
 
 ## Use the benchmark
 
-**1. Download the test split and recordings.** Sign in on the [dataset page](https://huggingface.co/datasets/LuoBoding2025/MovingListenerBench) and request access. Approval is automatic. With the Hugging Face CLI installed, run the following in a shell. Allow about **70 GB** if you keep both the four archives and their extracted WAVs.
+**1. Download the test split and recordings.** Sign in on the [dataset page](https://huggingface.co/datasets/Luo-Zhengding/MovingListenerBench) and request access. Approval is automatic. With the Hugging Face CLI installed, run the following in a shell. Allow about **70 GB** if you keep both the four archives and their extracted WAVs.
 
 ```bash
 hf auth login
-hf download LuoBoding2025/MovingListenerBench --repo-type dataset --local-dir MovingListenerBench-data
+hf download Luo-Zhengding/MovingListenerBench --repo-type dataset --local-dir MovingListenerBench-data
 cd MovingListenerBench-data
 sha256sum -c SHA256SUMS
 tar -xf audio_direct_foa.tar
